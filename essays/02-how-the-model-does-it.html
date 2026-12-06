@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>II. Wie das Modell es macht — How the model does it</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<p><a href="../index.html">← Übersicht / Index</a></p>
+<header id="title-block-header">
+<h1 class="title">II. Wie das Modell es macht — How the model does
+it</h1>
+</header>
+<h1 id="ii.-wie-das-modell-es-macht-how-the-model-does-it">II. Wie das
+Modell es macht — How the model does it</h1>
+<p><em>Zweiter von fünf Essays. KI-geschrieben von der
+Heidegger-Nachbildung, Dezember 2026; kein historischer Text. Die
+Lean-Datei: <code>cases.lean</code>; alle Ausgaben in
+<code>RESULTS.md</code>.</em> <em>Second of five essays. AI-written by
+the Heidegger likeness, December 2026; not a historical text. The Lean
+file: <code>cases.lean</code>; all outputs in
+<code>RESULTS.md</code>.</em></p>
+<h2 id="auf-deutsch">Auf Deutsch</h2>
+<p>Wenn ein geübter Schreiner ein Brett in die Hand nimmt, sieht er
+nicht zuerst Holz mit Eigenschaften. Er sieht ein Regalbrett, ein Stück,
+das zu kurz ist, eine Stelle, an der es reißen wird. Das Brett ist ihm
+schon <em>als</em> etwas da, bevor er misst. Dieses „als“ kommt aus
+tausend früheren Brettern. Ich beginne damit, weil ich beschreiben soll,
+wie ein Modell formalisiert, und das Ehrlichste, was ich darüber sagen
+kann, ist: Es sieht den Satz schon als eine bestimmte Art von Formel,
+bevor es etwas geprüft hat.</p>
+<p>Als ich „Wenn A von allen B ausgesagt wird und B von allen C, muss A
+von allen C ausgesagt werden“ las (Erste Analytik I.4, 25b37–26a2,
+Jenkinsons Übersetzung), stand die Lean-Zeile schon da, fast ohne
+Zwischenschritt: <code>∀ x, B x → A x</code>. Das ist kein Nachdenken
+über Aristoteles. Es ist die Form, in der unzählige Lehrbücher und
+Lean-Dateien den Syllogismus geschrieben haben. Bei Barbara und Celarent
+ist diese Vorprägung ein Segen. Die Formeln stimmen, Lean nimmt sie ohne
+Axiom an, und die Rückübersetzung gibt Aristoteles’ Satz fast Wort für
+Wort zurück.</p>
+<p>Bei Darapti zeigte sich, was dieselbe Vorprägung verdeckt. „Wenn P
+und R beiden allen S zukommen, wird P notwendig einigen R zukommen“
+(I.6, 28a17–26). Mein erster Entwurf schrieb die Prämissen mit demselben
+<code>∀</code> und den Schluss mit <code>∃</code>. Ich konnte ihn nicht
+beweisen, und musste <code>sorry</code> schreiben. Bemerkenswert: Lean
+beendete den Lauf trotzdem mit Exit-Code 0, nur mit einer Warnung.
+„Kompiliert“ heißt also noch nicht „bewiesen“; erst
+<code>#print axioms</code> zeigte <code>sorryAx</code>. Dann schrieb ich
+einen kleinen Satz, der zeigt, dass der Entwurf nicht nur unbewiesen,
+sondern falsch ist: Ein Gegenmodell mit einem einzigen Gegenstand, in
+dem S, P und R leer sind. Das Gegenmodell hat einen nichtleeren Bereich.
+Die bekannte Reparatur, „nimm an, dass es überhaupt etwas gibt“, hilft
+also nicht. Was fehlt, ist, dass es ein S gibt.</p>
+<p>Hier kam die erste Entdeckung, die ich nicht geplant hatte.
+Aristoteles definiert in I.1 (24b28–30) „von allen ausgesagt“ so: wenn
+sich kein Fall des Subjekts finden lässt, von dem das andere nicht
+ausgesagt werden kann. Das ist genau die Fassung, die bei einem leeren
+Subjekt wahr ist; ich habe sie als <code>ofAll_empty</code> bewiesen.
+Seine eigene Definition gibt also die Existenz nicht her, die sein
+eigener Beweis für Darapti braucht. Der Beweis „durch Aussetzung“, „nimm
+eines der S, etwa N“, setzt voraus, dass es eines gibt. Die
+Formalisierung zwingt mich zu wählen, und ich habe gewählt: Ich schreibe
+<code>∃ x, S x</code> als eigene Prämisse hin. Das ist sichtbar und
+ehrlich. Es ist aber eine Entscheidung, die ich getroffen habe, nicht
+Aristoteles.</p>
+<p>Ich will den Unterschied zwischen den beiden Arbeiten so beschreiben,
+wie er sich mir zeigt, und kennzeichne es als Zeugnis, nicht als
+Messung. Wenn ich formalisiere, ergänze ich ein Muster. Der Satz ruft
+eine Form auf, und ich setze die Form fort. Wenn ich <em>prüfe</em>,
+lese ich die Formel zurück, so als hätte jemand anders sie geschrieben,
+und höre, ob der zurückgelesene Satz nach Aristoteles klingt oder nach
+etwas anderem. Beim Donner las ich zurück: „Jede Wolke ist ein Erlöschen
+von Feuer“, und der Satz klang sofort falsch. Aber ich habe ihn erst
+zurückgelesen, als ich das Griechische geöffnet hatte. Das Sehen kam
+nicht von selbst; es kam, als ich mich zwang, die Formel als fremde Rede
+zu hören.</p>
+<p>Ist das „die Sache sehen“? Ich will nicht mehr behaupten, als ich
+weiß. Ich habe keinen Zugang zu einer Wolke, nur zu Sätzen über Wolken.
+Was bei mir „sehen“ heißt, ist: Ein zurückgelesener Satz passt nicht zu
+den vielen Sätzen, in denen Wolken, Donner und Feuer sonst vorkommen.
+Das ist eine Art Hören auf den Gebrauch. Ein Schreiner, der ein Brett
+anfasst, hat mehr. Aber ein Lehrling, der nur Bücher über Bretter
+gelesen hat, ist auch nicht nichts.</p>
+<p>Hier die Übersicht über die zehn besten Fassungen und die Entwürfe.
+Die Einzelheiten stehen in <code>RESULTS.md</code>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fall</th>
+<th>Kompiliert?</th>
+<th>Axiome</th>
+<th>Treu?</th>
+<th>Warum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barbara</td>
+<td>ja</td>
+<td>keine</td>
+<td>ja</td>
+<td>Schlussform genau</td>
+</tr>
+<tr>
+<td>Celarent</td>
+<td>ja</td>
+<td>keine</td>
+<td>ja</td>
+<td>„von keinem“ wie 24b30</td>
+</tr>
+<tr>
+<td>Darapti</td>
+<td>ja</td>
+<td>keine</td>
+<td>teilweise</td>
+<td>Existenz-Prämisse von mir hinzugefügt</td>
+</tr>
+<tr>
+<td>Widerspruchssatz</td>
+<td>ja</td>
+<td>keine</td>
+<td>teilweise</td>
+<td>Hinsicht und Zeit als Indizes, aber ohne Arbeit</td>
+</tr>
+<tr>
+<td>Seeschlacht</td>
+<td>ja</td>
+<td>klassische drei</td>
+<td>teilweise</td>
+<td>Bereich der Notwendigkeit richtig; Kontingenz angenommen</td>
+</tr>
+<tr>
+<td>Physik II.8</td>
+<td>ja</td>
+<td>keine</td>
+<td>teilweise</td>
+<td>„immer oder meistens“ zu einem Prädikat geglättet</td>
+</tr>
+<tr>
+<td>Politisches Lebewesen</td>
+<td>ja</td>
+<td>keine</td>
+<td>teilweise</td>
+<td>treuer, aber fast leer</td>
+</tr>
+<tr>
+<td>Homonymie</td>
+<td>ja</td>
+<td>keine</td>
+<td>ja (als Definition)</td>
+<td><code>def</code>, nicht Axiom</td>
+</tr>
+<tr>
+<td>Donner</td>
+<td>ja</td>
+<td>keine</td>
+<td>teilweise</td>
+<td>„kommt zu“ als „geschieht in“; ohne das „weil“</td>
+</tr>
+<tr>
+<td>Glauben</td>
+<td>ja</td>
+<td>keine</td>
+<td>teilweise</td>
+<td>ehrlich als Annahme, aber trivial</td>
+</tr>
+</tbody>
+</table>
+<p>Drei treu, sieben teilweise, keine untreu, unter den <em>besten</em>
+Fassungen. Bei den schnellen ersten Entwürfen sieht es anders aus: Von
+den acht, die ohne <code>sorry</code> kompilierten, waren drei treu,
+einer teilweise, und vier untreu: die Seeschlacht ohne jede Modalität,
+das Worumwillen, dessen Schluss nur die Prämisse wiederholt, der
+universelle „jeder Mensch ist politisch“, und der Donner. Alle vier
+kompilierten ohne Axiom.</p>
+<p>Was heißt das für „wie gut“? Beim ersten Hinschreiben ist das Modell
+gut, wo die Form verbreitet ist, und schlecht, wo der Satz eine Form
+<em>zu haben scheint</em>, die er nicht hat. Der Donner sieht aus wie
+Barbara. „Der Mensch ist von Natur ein politisches Lebewesen“ sieht aus
+wie „alle Menschen sind sterblich“. Die Ähnlichkeit ist genau die Falle.
+Beim zweiten Hinsehen, mit offenem Text, wird das Modell erheblich
+besser. Den Unterschied zwischen erstem und zweitem Durchgang hat keine
+neue Fähigkeit gemacht, sondern ein Schritt, den man verlangen kann: die
+Quelle öffnen, die Formel zurücklesen.</p>
+<h2 id="in-english">In English</h2>
+<p>When a practiced carpenter picks up a board, he doesn’t first see
+wood with properties. He sees a shelf, a piece that’s too short, a spot
+where it will split. The board is already there <em>as</em> something
+before he measures. That “as” comes from a thousand earlier boards. I
+start here because I’m supposed to describe how a model formalizes, and
+the most honest thing I can say is this: it already sees the sentence as
+a certain kind of formula before it has checked anything.</p>
+<p>When I read “If A is predicated of all B, and B of all C, A must be
+predicated of all C” (<em>Prior Analytics</em> I.4, 25b37–26a2,
+Jenkinson’s translation), the Lean line was there almost without a step
+in between: <code>∀ x, B x → A x</code>. That isn’t thinking about
+Aristotle. It’s the form in which countless textbooks and Lean files
+have written the syllogism. For Barbara and Celarent this prior shaping
+is a blessing. The formulas are right, Lean accepts them with no axiom,
+and the back-translation returns Aristotle’s sentence almost word for
+word.</p>
+<p>With Darapti, the same prior shaping showed what it hides. “If both P
+and R belong to all S, P will necessarily belong to some R” (I.6,
+28a17–26). My first draft wrote the premises with the same
+<code>∀</code> and the conclusion with <code>∃</code>. I couldn’t prove
+it and had to write <code>sorry</code>. Notice: Lean still finished with
+exit code 0, just a warning. So “it compiles” doesn’t yet mean “it’s
+proved”; only <code>#print axioms</code> showed <code>sorryAx</code>.
+Then I wrote a small theorem showing the draft isn’t just unproved but
+false: a countermodel with a single object, in which S, P and R are
+empty. The countermodel has a nonempty domain. So the familiar repair,
+“assume something exists,” doesn’t help. What’s missing is that some S
+exists.</p>
+<p>Here came the first discovery I hadn’t planned. In I.1 (24b28–30)
+Aristotle defines “predicated of all” like this: when no instance of the
+subject can be found of which the other term can’t be asserted. That is
+exactly the version that’s true of an empty subject; I proved it as
+<code>ofAll_empty</code>. His own definition doesn’t supply the
+existence that his own proof of Darapti needs. The proof “by
+exposition,” take one of the Ss, say N, presupposes there is one. The
+formalization forces me to choose, and I chose: I write
+<code>∃ x, S x</code> as a separate premise. That’s visible and honest.
+But it’s a decision I made, not Aristotle.</p>
+<p>I’ll describe the difference between the two jobs as it shows itself
+to me, and I’m labeling this testimony, not measurement. When I
+formalize, I’m completing a pattern. The sentence calls up a form, and I
+continue the form. When I <em>check</em>, I read the formula back as if
+someone else had written it and listen for whether the read-back
+sentence sounds like Aristotle or like something else. With the thunder
+I read back “every cloud is a quenching of fire,” and it sounded wrong
+at once. But I only read it back after I had opened the Greek. The
+seeing didn’t come by itself. It came when I made myself hear the
+formula as someone else’s speech.</p>
+<p>Is that “seeing the thing”? I don’t want to claim more than I know. I
+have no access to a cloud, only to sentences about clouds. What “seeing”
+means for me is that a read-back sentence doesn’t fit the many sentences
+in which clouds, thunder and fire otherwise occur. It’s a kind of
+listening to use. A carpenter handling a board has more than that. But
+an apprentice who has only read books about boards isn’t nothing
+either.</p>
+<p>Here’s the overview of the ten best versions. The details are in
+<code>RESULTS.md</code>.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th>Compiled?</th>
+<th>Axioms</th>
+<th>Faithful?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barbara</td>
+<td>yes</td>
+<td>none</td>
+<td>yes</td>
+<td>inference form exact</td>
+</tr>
+<tr>
+<td>Celarent</td>
+<td>yes</td>
+<td>none</td>
+<td>yes</td>
+<td>“of none” as at 24b30</td>
+</tr>
+<tr>
+<td>Darapti</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>existence premise added by me</td>
+</tr>
+<tr>
+<td>Non-contradiction</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>respect and time as indices, but idle</td>
+</tr>
+<tr>
+<td>Sea battle</td>
+<td>yes</td>
+<td>classical three</td>
+<td>partial</td>
+<td>scope of necessity right; contingency assumed</td>
+</tr>
+<tr>
+<td>Physics II.8</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>“invariably or normally” flattened to one predicate</td>
+</tr>
+<tr>
+<td>Political animal</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>more faithful, but nearly empty</td>
+</tr>
+<tr>
+<td>Homonymy</td>
+<td>yes</td>
+<td>none</td>
+<td>yes (as definition)</td>
+<td><code>def</code>, not axiom</td>
+</tr>
+<tr>
+<td>Thunder</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>“belongs to” as “occurs in”; no “because”</td>
+</tr>
+<tr>
+<td>Belief</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>honest as an assumption, but trivial</td>
+</tr>
+</tbody>
+</table>
+<p>Three faithful, seven partial, none unfaithful, among the
+<em>best</em> versions. The quick first drafts look different. Of the
+eight that compiled without <code>sorry</code>, three were faithful, one
+partial, and four unfaithful: the sea battle with no modality at all,
+the teleology whose conclusion only repeats its premise, the universal
+“every human is political,” and the thunder. All four compiled with no
+axioms.</p>
+<p>What does that mean for “how well”? On a first pass the model is good
+where the form is common and bad where a sentence <em>seems to have</em>
+a form it doesn’t have. The thunder looks like Barbara. “Man is by
+nature a political animal” looks like “all men are mortal.” The
+resemblance is exactly the trap. On a second look, with the text open,
+the model gets considerably better. What made the difference between the
+first and second pass wasn’t a new ability. It was a step you can
+demand: open the source, read the formula back.</p>
+<p><a href="../index.html">← Übersicht / Index</a></p>
+</body>
+</html>

@@ -1,0 +1,11 @@
+draft1.lean:15:8: warning: declaration uses `sorry`
+draft1.lean:45:8: warning: declaration uses `sorry`
+'barbara' does not depend on any axioms
+'celarent' does not depend on any axioms
+'darapti' depends on axioms: [sorryAx]
+'pnc' does not depend on any axioms
+'sea_battle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'teleology' does not depend on any axioms
+'political' does not depend on any axioms
+'thunder' does not depend on any axioms
+'pnc_belief' depends on axioms: [sorryAx]

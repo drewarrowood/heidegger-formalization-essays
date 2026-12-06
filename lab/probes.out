@@ -1,0 +1,9 @@
+probes.lean:2:8: warning: declaration uses `sorry`
+probes.lean:8:25: error: Application type mismatch: The argument
+  hc
+has type
+  C x
+but is expected to have type
+  B x
+in the application
+  h1 x hc

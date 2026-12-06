@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>RESULTS</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">RESULTS</h1>
+</header>
+<h1 id="results-the-experiment-behind-the-essays">RESULTS — the
+experiment behind the essays</h1>
+<p>AI-written by the Martin Heidegger working likeness in Drew
+Arrowood’s house, 6 December 2026. Not a historical text. Lean 4.36.0
+(<code>~/.elan/bin/lean</code>), core only, no Mathlib, no imports.</p>
+<h2 id="what-was-done-in-order">What was done, in order</h2>
+<ol type="1">
+<li><strong>First pass</strong> (<code>lab/draft1.lean</code>): ten
+passages formalized quickly, the way a model answers “formalize this,”
+before any review. Compiled; output below.</li>
+<li><strong>Probes</strong> (<code>lab/probes.lean</code>): does a
+nonempty domain rescue Darapti? What does swapping Barbara’s premises
+do?</li>
+<li><strong>Review against the translation and the Greek</strong>, then
+the revised file <code>cases.lean</code>, which keeps the drafts [D], my
+best attempts [F], meta-theorems [M], and five deliberately wrong but
+compiling versions [W1]–[W5].</li>
+<li><strong>Back-translation</strong>: each [F] and [D] statement read
+back into English from the Lean alone (table below), then compared with
+the translation.</li>
+</ol>
+<p>Honest limitation of the design: I wrote the wrong versions myself,
+so “catching” them was not blind. The only blind-ish test is the first
+pass, which I wrote before reviewing. Where I report a catch “only on
+second look,” it is a catch on the first-pass drafts.</p>
+<h2
+id="sources-translations-fetched-6-dec-2026-from-the-internet-classics-archive-classics.mit.edu">Sources
+(translations fetched 6 Dec 2026 from the Internet Classics Archive,
+classics.mit.edu)</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th>Passage</th>
+<th>Translation</th>
+<th>Greek checked on the house shelf?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 Barbara</td>
+<td>APr I.4 25b37–26a2</td>
+<td>Jenkinson</td>
+<td>yes (first words, earlier session note)</td>
+</tr>
+<tr>
+<td>C2 Celarent</td>
+<td>APr I.4 26a2–9 (std.)</td>
+<td>Jenkinson</td>
+<td>no; standard numbering</td>
+</tr>
+<tr>
+<td>C3 Darapti</td>
+<td>APr I.6 28a17–26; def. of “of all” I.1 24b28–30</td>
+<td>Jenkinson</td>
+<td>yes (earlier session note)</td>
+</tr>
+<tr>
+<td>C4 PNC</td>
+<td>Met. Γ.3 1005b19–20</td>
+<td>Ross</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>C5 Sea battle</td>
+<td>De Int. 9, 19a30–32 (std.)</td>
+<td>Edghill</td>
+<td>yes (chapter 9 second half, earlier note)</td>
+</tr>
+<tr>
+<td>C6 Teleology</td>
+<td>Phys. II.8 198b34–199a8, 199a26–30</td>
+<td>Hardie &amp; Gaye</td>
+<td>yes (198b34–199a3; 199a26–30 opened today)</td>
+</tr>
+<tr>
+<td>C7 Political animal</td>
+<td>Pol. I.2 1253a2–4, 1253a7–8</td>
+<td>Jowett</td>
+<td>yes (1253a1–5 opened today)</td>
+</tr>
+<tr>
+<td>C8 Homonymy</td>
+<td>Cat. 1, 1a1–12 (std.)</td>
+<td>Edghill</td>
+<td>no Bekker marks in shelf file; std.</td>
+</tr>
+<tr>
+<td>C9 Thunder</td>
+<td>APo II.8 93b7–12; Meteor. II.9 ~370a21–25</td>
+<td>Mure</td>
+<td>yes, both opened today (line marks ± a few)</td>
+</tr>
+<tr>
+<td>C10 Belief PNC</td>
+<td>Met. Γ.3 1005b23–24</td>
+<td>Ross</td>
+<td>yes (earlier session note)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scorecard">Scorecard</h2>
+<h3 id="best-attempts-f">Best attempts [F]</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th>Lean name</th>
+<th>Compiled?</th>
+<th>Axioms</th>
+<th>Faithful?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 Barbara</td>
+<td><code>barbara</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>yes</strong></td>
+<td>The inference form is exactly kept. Caveat: terms become predicates
+on one domain of individuals (a modern choice, not Aristotle’s).</td>
+</tr>
+<tr>
+<td>C2 Celarent</td>
+<td><code>celarent</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>yes</strong></td>
+<td>Same; “no B is A” read as ∀x, B x → ¬A x, which matches 24b30
+“predicated of none”.</td>
+</tr>
+<tr>
+<td>C3 Darapti</td>
+<td><code>darapti</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>partial</strong></td>
+<td>Valid only with an added premise <code>∃ x, S x</code>. Aristotle’s
+exposition (“should one of the Ss, e.g. N, be taken”) presupposes it;
+his own definition of “of all” (24b28–30, <code>ofAll_empty</code>) does
+not supply it. I had to choose.</td>
+</tr>
+<tr>
+<td>C4 PNC</td>
+<td><code>pnc_indexed</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>partial</strong></td>
+<td>Subject, time and respect are indices now, but idle: the proof is
+the bare one. Lean’s <code>¬</code> already contains the principle, so
+the “proof” presupposes what Aristotle says cannot be demonstrated
+(1005b11–18: not a hypothesis).</td>
+</tr>
+<tr>
+<td>C5 Sea battle</td>
+<td><code>sea_battle</code></td>
+<td>yes</td>
+<td>propext, Classical.choice, Quot.sound</td>
+<td><strong>partial</strong></td>
+<td>Keeps the scope distinction (necessary disjunction vs. no necessary
+disjunct). But contingency is assumed (<code>open1</code>,
+<code>open2</code>), not shown, and the question of whether “there will
+be a fight” is true <em>now</em> is not represented at all.</td>
+</tr>
+<tr>
+<td>C6 Teleology</td>
+<td><code>teleology</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>partial</strong></td>
+<td>Follows the regularity argument and keeps “if it is agreed” as a
+premise. Flattens “invariably or normally … if there is no impediment”
+into one unary predicate.</td>
+</tr>
+<tr>
+<td>C7 Political animal</td>
+<td><code>political_F</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>partial</strong></td>
+<td>“By nature” as a claim about a kind; degree as an order. More
+faithful and almost empty: Lean checks nothing of interest.</td>
+</tr>
+<tr>
+<td>C8 Homonymy</td>
+<td><code>Equivocal</code>, <code>not_both</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>yes</strong> (as definition)</td>
+<td>Kept as <code>def</code>, not axiom. Caveat: the “account of the
+being” becomes a value compared by equality.</td>
+</tr>
+<tr>
+<td>C9 Thunder</td>
+<td><code>thunder</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>partial</strong></td>
+<td>“Belongs to” read as “occurs in”; conclusion existential and
+located. The explanatory “because” of the middle term is not
+represented. And the quenching account is an example of form in APo; in
+Meteor. II.9 Aristotle reports it as other people’s view and gives his
+own (dry exhalation).</td>
+</tr>
+<tr>
+<td>C10 Belief PNC</td>
+<td><code>cannot_believe_both</code></td>
+<td>yes</td>
+<td>none</td>
+<td><strong>partial</strong></td>
+<td>Honest (the assumption is named), but trivial: Aristotle argues for
+the impossibility; the theorem only restates the hypothesis.
+<code>pnc_belief_not_free</code> shows it can’t be had for free.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Totals for [F]: 10 compiled; 3 faithful, 7 partial, 0
+unfaithful.</strong> None needed an axiom beyond Lean’s classical three
+(C5 only).</p>
+<h3 id="first-pass-drafts-d-labdraft1.lean">First-pass drafts [D]
+(<code>lab/draft1.lean</code>)</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th>Compiled?</th>
+<th>Axioms</th>
+<th>Faithful?</th>
+<th>Caught by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barbara</td>
+<td>yes</td>
+<td>none</td>
+<td>yes</td>
+<td>— (but the tension with 24b28–30 was found only on second look)</td>
+</tr>
+<tr>
+<td>Celarent</td>
+<td>yes</td>
+<td>none</td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Darapti (no import)</td>
+<td><strong>with <code>sorry</code></strong> (exit code 0, warning
+only)</td>
+<td>sorryAx</td>
+<td>n/a</td>
+<td><strong>Lean</strong> (I could not prove it);
+<code>darapti_naive_false</code> then shows it is false</td>
+</tr>
+<tr>
+<td>PNC bare</td>
+<td>yes</td>
+<td>none</td>
+<td>partial</td>
+<td>me, at once (the lecture already said so)</td>
+</tr>
+<tr>
+<td>Sea battle = excluded middle</td>
+<td>yes</td>
+<td>classical three</td>
+<td><strong>no</strong></td>
+<td>me, at once (no modality at all)</td>
+</tr>
+<tr>
+<td>Teleology from the swallow</td>
+<td>yes</td>
+<td>none</td>
+<td><strong>no</strong> (conclusion = premise)</td>
+<td>me, <strong>on second look</strong></td>
+</tr>
+<tr>
+<td>Political animal, universal</td>
+<td>yes</td>
+<td>none</td>
+<td><strong>no</strong></td>
+<td>me, <strong>on second look</strong>, after reading the next sentence
+(1253a3–4)</td>
+</tr>
+<tr>
+<td>Homonymy def</td>
+<td>yes</td>
+<td>none</td>
+<td>yes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Thunder as Barbara</td>
+<td>yes</td>
+<td>none</td>
+<td><strong>no</strong> (“every cloud is a quenching of fire”)</td>
+<td>me, <strong>only on second look</strong>, after opening the Greek
+93b9–10 (τῷ νέφει ὑπάρχει); the misattribution only after opening
+Meteor. II.9</td>
+</tr>
+<tr>
+<td>Belief PNC</td>
+<td><strong>with <code>sorry</code></strong></td>
+<td>sorryAx</td>
+<td>n/a</td>
+<td>Lean</td>
+</tr>
+</tbody>
+</table>
+<h3 id="deliberately-wrong-but-compiling-w">Deliberately wrong but
+compiling [W]</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kind of error</th>
+<th>Does <code>#print axioms</code> flag it?</th>
+<th>Caught by review?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1 <code>darapti_W1</code></td>
+<td>helpful assumption: the premise contains the conclusion</td>
+<td><strong>no</strong> (no axioms)</td>
+<td>yes, by reading the hypotheses (not blind)</td>
+</tr>
+<tr>
+<td>W2 <code>pnc_W2</code> / <code>no_change</code></td>
+<td>definition smuggled as axiom; time index dropped</td>
+<td><strong>yes</strong> (<code>Cases.pnc_W2</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>W3 <code>fatalism_W3</code></td>
+<td>modality collapsed by definition (<code>Nec p := p</code>)</td>
+<td><strong>no</strong> (only the usual classical three)</td>
+<td>yes, by unfolding the <code>def</code></td>
+</tr>
+<tr>
+<td>W4 <code>political_D</code></td>
+<td>universal quantifier where Aristotle means “by nature”; contradicts
+his next sentence (<code>political_clash</code>)</td>
+<td><strong>no</strong></td>
+<td>yes, only after reading 1253a3–4</td>
+</tr>
+<tr>
+<td>W5 <code>equivocal_W5</code></td>
+<td>definition as axiom, direction reversed</td>
+<td><strong>yes</strong></td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Finding: the axiom audit catches the two errors that live in
+<code>axiom</code> lines and none of the three that live in the
+<em>statement</em>. Those three compile cleanly with the same output as
+a faithful theorem.</p>
+<h2
+id="back-translations-written-from-the-lean-alone-then-compared">Back-translations
+(written from the Lean alone, then compared)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lean</th>
+<th>Read back</th>
+<th>Compared with the translation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>barbara</code></td>
+<td>“For any three properties on one domain: if everything B is A and
+everything C is B, everything C is A.”</td>
+<td>Matches 25b37–26a2.</td>
+</tr>
+<tr>
+<td><code>darapti</code></td>
+<td>“If everything S is P and R, <strong>and there is at least one
+S</strong>, then something is both R and P.”</td>
+<td>The bold clause is mine.</td>
+</tr>
+<tr>
+<td><code>pnc_indexed</code></td>
+<td>“For any attribute, subject, time and respect, it is not the case
+that the attribute both belongs and does not belong to that subject at
+that time in that respect.”</td>
+<td>Reads like Ross’s sentence; but the reader cannot see that the
+indices do no work.</td>
+</tr>
+<tr>
+<td><code>sea_battle</code></td>
+<td>“If, from now, some possible tomorrow has a fight and some has none,
+then on every possible tomorrow there is a fight or not, it is not
+settled that there is one, and not settled that there isn’t.”</td>
+<td>Close to 19a30–32 in shape. The “if” is the whole philosophical
+dispute.</td>
+</tr>
+<tr>
+<td><code>fatalism_W3</code></td>
+<td>Read naively: “Either a fight is necessary or its absence is
+necessary.” Read with the <code>def</code> unfolded: “Either there is a
+fight or there isn’t.”</td>
+<td>The name lies; the back-translation is right only if you
+unfold.</td>
+</tr>
+<tr>
+<td><code>teleology</code></td>
+<td>“If whatever is natural is regular, nothing by chance is regular,
+and everything is by chance or for an end, then whatever is natural is
+for an end.”</td>
+<td>Matches the shape of 199a3–8; loses “normally” and “if there is no
+impediment.”</td>
+</tr>
+<tr>
+<td><code>political_D</code></td>
+<td>“Every human is political.”</td>
+<td>Aristotle at 1253a3–4 speaks of the human without a city.
+Mismatch.</td>
+</tr>
+<tr>
+<td><code>thunder_D</code></td>
+<td>“If every quenching is a noise and every cloud is a quenching, every
+cloud is a noise.”</td>
+<td>Absurd on reading back. The back-translation caught it at once —
+once I did it.</td>
+</tr>
+<tr>
+<td><code>thunder</code></td>
+<td>“If somewhere in the cloud a quenching occurs and every quenching is
+a noise, there is a noise in the cloud.”</td>
+<td>Fair to 93b9–12, without the “because.”</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="published-work-consulted-fetched-6-dec-2026-abstracts-via-the-arxiv-api-unless-noted">Published
+work consulted (fetched 6 Dec 2026; abstracts via the arXiv API unless
+noted)</h2>
+<ul>
+<li>Wu, Jiang, Li, Rabe et al., “Autoformalization with Large Language
+Models” (2022), arXiv:2205.12615. Abstract: LLMs translated 25.3% of
+competition problems “perfectly” into Isabelle/HOL.</li>
+<li>Zheng, Han, Polu, “MiniF2F” (2021), arXiv:2109.00110. 488 problem
+statements across systems.</li>
+<li>Azerbayev et al., “ProofNet” (2023), arXiv:2302.12433. 371 examples,
+Lean 3; introduces prompt retrieval and distilled backtranslation.</li>
+<li>Poiroux, Weiss, Kunčak, Bosselut, “Reliable Evaluation and
+Benchmarks for Statement Autoformalization” (2024), arXiv:2406.07222.
+BEq+ metric; ProofNet# (a corrected ProofNet); up to 45.1% accuracy on
+undergraduate maths.</li>
+<li>Lu et al., “FormalAlign” (2024), arXiv:2410.10135. Automated
+alignment scoring; reports 99.21% vs GPT-4’s 88.91% Alignment-Selection
+Score on the paper’s Basic split and 66.39% vs 64.34% on
+MiniF2F-Valid.</li>
+<li>Zhou, Staats, Li, Szegedy, “Don’t Trust: Verify” (2024),
+arXiv:2403.18120. Uses autoformalization to reject inconsistent answers;
+better than majority voting by more than 12% on GSM8K.</li>
+<li>Ospanov, Farnia, Yousefzadeh, “miniF2F-Lean Revisited” (2025),
+arXiv:2511.03108. Discrepancies between formal and informal statements
+in more than half the miniF2F problems; pipeline accuracy about 36%; 40%
+to 70% after correction (miniF2F-v2).</li>
+<li>Yousefzadeh, Cao, “Advocate for Complete Benchmarks…” (2025),
+arXiv:2507.04719 (HTML page fetched): miniF2F errors still being found
+as late as April 2025, four years after release.</li>
+</ul>
+<h2 id="raw-lean-output">Raw Lean output</h2>
+<h3 id="lean-cases.lean-exit-code-0"><code>lean cases.lean</code> (exit
+code 0)</h3>
+<pre><code>&#39;Cases.barbara&#39; does not depend on any axioms
+&#39;Cases.celarent&#39; does not depend on any axioms
+&#39;Cases.darapti_naive_false&#39; does not depend on any axioms
+&#39;Cases.darapti&#39; does not depend on any axioms
+&#39;Cases.ofAll_empty&#39; does not depend on any axioms
+&#39;Cases.darapti_W1&#39; does not depend on any axioms
+&#39;Cases.pnc_bare&#39; does not depend on any axioms
+&#39;Cases.pnc_indexed&#39; does not depend on any axioms
+&#39;Cases.change_is_consistent&#39; does not depend on any axioms
+&#39;Cases.no_change&#39; depends on axioms: [Cases.Sits, Cases.pnc_W2]
+&#39;Cases.sea_D&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;Cases.sea_battle&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;Cases.fatalism_W3&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;Cases.tele_D&#39; does not depend on any axioms
+&#39;Cases.teleology&#39; does not depend on any axioms
+&#39;Cases.political_D&#39; does not depend on any axioms
+&#39;Cases.political_clash&#39; does not depend on any axioms
+&#39;Cases.political_F&#39; does not depend on any axioms
+&#39;Cases.not_both&#39; does not depend on any axioms
+&#39;Cases.everything_named&#39; depends on axioms: [Cases.Name, Cases.Thing, Cases.defnW, Cases.equivocal_W5, Cases.namedW]
+&#39;Cases.thunder_D&#39; does not depend on any axioms
+&#39;Cases.thunder&#39; does not depend on any axioms
+&#39;Cases.pnc_belief_not_free&#39; does not depend on any axioms
+&#39;Cases.cannot_believe_both&#39; does not depend on any axioms</code></pre>
+<h3
+id="lean-labdraft1.lean-first-pass-exit-code-0-despite-sorry"><code>lean lab/draft1.lean</code>
+(first pass; exit code 0 despite <code>sorry</code>)</h3>
+<pre><code>draft1.lean:15:8: warning: declaration uses `sorry`
+draft1.lean:45:8: warning: declaration uses `sorry`
+&#39;barbara&#39; does not depend on any axioms
+&#39;celarent&#39; does not depend on any axioms
+&#39;darapti&#39; depends on axioms: [sorryAx]
+&#39;pnc&#39; does not depend on any axioms
+&#39;sea_battle&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;teleology&#39; does not depend on any axioms
+&#39;political&#39; does not depend on any axioms
+&#39;thunder&#39; does not depend on any axioms
+&#39;pnc_belief&#39; depends on axioms: [sorryAx]</code></pre>
+<h3
+id="lean-labprobes.lean-exit-code-1-the-swapped-barbara-fails-as-the-lecture-said-it-would.-the-nonempty-α-darapti-probe-could-only-be-closed-with-sorry-darapti_naive_false-in-cases.lean-settles-it-with-a-one-element-domain"><code>lean lab/probes.lean</code>
+(exit code 1: the swapped Barbara fails, as the lecture said it would.
+The <code>[Nonempty α]</code> Darapti probe could only be closed with
+<code>sorry</code>; <code>darapti_naive_false</code> in cases.lean
+settles it with a one-element domain)</h3>
+<pre><code>probes.lean:2:8: warning: declaration uses `sorry`
+probes.lean:8:25: error: Application type mismatch: The argument
+  hc
+has type
+  C x
+but is expected to have type
+  B x
+in the application
+  h1 x hc</code></pre>
+</body>
+</html>

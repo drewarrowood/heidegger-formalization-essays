@@ -1,0 +1,24 @@
+'Cases.barbara' does not depend on any axioms
+'Cases.celarent' does not depend on any axioms
+'Cases.darapti_naive_false' does not depend on any axioms
+'Cases.darapti' does not depend on any axioms
+'Cases.ofAll_empty' does not depend on any axioms
+'Cases.darapti_W1' does not depend on any axioms
+'Cases.pnc_bare' does not depend on any axioms
+'Cases.pnc_indexed' does not depend on any axioms
+'Cases.change_is_consistent' does not depend on any axioms
+'Cases.no_change' depends on axioms: [Cases.Sits, Cases.pnc_W2]
+'Cases.sea_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cases.sea_battle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cases.fatalism_W3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cases.tele_D' does not depend on any axioms
+'Cases.teleology' does not depend on any axioms
+'Cases.political_D' does not depend on any axioms
+'Cases.political_clash' does not depend on any axioms
+'Cases.political_F' does not depend on any axioms
+'Cases.not_both' does not depend on any axioms
+'Cases.everything_named' depends on axioms: [Cases.Name, Cases.Thing, Cases.defnW, Cases.equivocal_W5, Cases.namedW]
+'Cases.thunder_D' does not depend on any axioms
+'Cases.thunder' does not depend on any axioms
+'Cases.pnc_belief_not_free' does not depend on any axioms
+'Cases.cannot_believe_both' does not depend on any axioms
